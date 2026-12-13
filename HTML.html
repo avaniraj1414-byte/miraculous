@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Miraculous Love Square &amp; Main Ships</title>
+	<!-- Google Fonts for a magical, Parisian aesthetic -->
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+	
+	<style>
+		:root {
+			/* Ladybug Day Theme (Default) */
+			--bg-gradient: linear-gradient(135deg, #fff0f3 0%, #ffe3e8 50%, #f8edeb 100%);
+			--card-bg: rgba(255, 255, 255, 0.88);
+			--text-main: #2b2d42;
+			--text-muted: #5c607a;
+			--accent-primary: #e63946;
+			--accent-secondary: #ff758f;
+			--badge-bg: #ffe5ec;
+			--badge-text: #c9184a;
+			--card-shadow: 0 15px 35px rgba(230, 57, 70, 0.12);
+			--border-color: rgba(230, 57, 70, 0.15);
+		}
+
+		body.cat-noir-mode {
+			/* Cat Noir Midnight Theme */
+			--bg-gradient: linear-gradient(135deg, #0b0c10 0%, #161822 50%, #1f2833 100%);
+			--card-bg: rgba(28, 31, 43, 0.88);
+			--text-main: #f1f5f9;
+			--text-muted: #cbd5e1;
+			--accent-primary: #39ff14; /* Cataclysm Neon Green */
+			--accent-secondary: #2ec4b6;
+			--badge-bg: rgba(57, 255, 20, 0.15);
+			--badge-text: #39ff14;
+			--card-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+			--border-color: rgba(57, 255, 20, 0.25);
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			transition: background 0.4s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+		}
+
+		body {
+			font-family: 'Poppins', sans-serif;
+			background: var(--bg-gradient);
+			color: var(--text-main);
+			min-height: 100vh;
+			padding-bottom: 60px;
+			position: relative;
+			overflow-x: hidden;
+		}
+
+		/* Subtle Polka Dot Pattern Overlay */
+		body::before {
+			content: "";
+			position: fixed;
+			top: 0; left: 0; width: 100%; height: 100%;
+			background-image: radial-gradient(var(--accent-primary) 1.2px, transparent 1.2px);
+			background-size: 36px 36px;
+			opacity: 0.08;
+			pointer-events: none;
+			z-index: 0;
+		}
+
+		/* Hero Header */
+		header {
+			position: relative;
+			z-index: 1;
+			text-align: center;
+			padding: 60px 20px 40px;
+			max-width: 900px;
+			margin: 0 auto;
+		}
+
+		.top-pill {
+			display: inline-block;
+			background: var(--badge-bg);
+			color: var(--badge-text);
+			font-size: 0.85rem;
+			font-weight: 600;
+			letter-spacing: 1.5px;
+			text-transform: uppercase;
+			padding: 6px 18px;
+			border-radius: 50px;
+			margin-bottom: 15px;
+			border: 1px solid var(--border-color);
+		}
+
+		h1 {
+			font-family: 'Playfair Display', serif;
+			font-size: clamp(2.3rem, 5vw, 3.6rem);
+			color: var(--accent-primary);
+			line-height: 1.15;
+			margin-bottom: 15px;
+			text-shadow: 0 4px 15px rgba(230, 57, 70, 0.15);
+		}
+
+		.subtitle {
+			font-size: 1.05rem;
+			color: var(--text-muted);
+			max-width: 620px;
+			margin: 0 auto 28px;
+			line-height: 1.7;
+		}
+
+		/* Theme Toggle Button */
+		.theme-btn {
+			background: var(--accent-primary);
+			color: #fff;
+			border: none;
+			padding: 12px 26px;
+			font-family: 'Poppins', sans-serif;
+			font-size: 0.95rem;
+			font-weight: 600;
+			border-radius: 50px;
+			cursor: pointer;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		body.cat-noir-mode .theme-btn {
+			color: #0b0c10;
+		}
+
+		.theme-btn:hover {
+			transform: translateY(-3px) scale(1.03);
+		}
+
+		/* Main Container */
+		.container {
+			position: relative;
+			z-index: 1;
+			max-width: 880px;
+			margin: 0 auto;
+			padding: 0 20px;
+			display: flex;
+			flex-direction: column;
+			gap: 40px;
+		}
+
+		/* Ship Cards */
+		.ship-card {
+			background: var(--card-bg);
+			backdrop-filter: blur(12px);
+			border: 1px solid var(--border-color);
+			border-radius: 24px;
+			padding: 32px;
+			box-shadow: var(--card-shadow);
+			transition: transform 0.35s ease, box-shadow 0.35s ease;
+		}
+
+		.ship-card:hover {
+			transform: translateY(-6px);
+		}
+
+		.card-header {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+			margin-bottom: 20px;
+			border-bottom: 1px solid var(--border-color);
+			padding-bottom: 15px;
+		}
+
+		.ship-title {
+			font-family: 'Playfair Display', serif;
+			font-size: 1.9rem;
+			color: var(--text-main);
+		}
+
+		.ship-title span {
+			color: var(--accent-primary);
+		}
+
+		.ship-badge {
+			background: var(--badge-bg);
+			color: var(--badge-text);
+			font-size: 0.8rem;
+			font-weight: 600;
+			padding: 6px 14px;
+			border-radius: 50px;
+		}
+
+		.image-wrapper {
+			width: 100%;
+			border-radius: 16px;
+			overflow: hidden;
+			margin-bottom: 22px;
+			border: 2px solid var(--border-color);
+			background: rgba(0, 0, 0, 0.04);
+		}
+
+		.image-wrapper img {
+			width: 100%;
+			max-height: 460px;
+			object-fit: cover;
+			display: block;
+			transition: transform 0.5s ease;
+		}
+
+		.ship-card:hover .image-wrapper img {
+			transform: scale(1.03);
+		}
+
+		.ship-description {
+			font-size: 1rem;
+			line-height: 1.85;
+			color: var(--text-muted);
+			text-align: justify;
+		}
+
+		.ship-description strong {
+			color: var(--text-main);
+		}
+
+		/* Footer */
+		footer {
+			position: relative;
+			z-index: 1;
+			text-align: center;
+			margin-top: 60px;
+			color: var(--text-muted);
+			font-size: 0.9rem;
+		}
+
+		footer span {
+			color: var(--accent-primary);
+			font-weight: 600;
+		}
+
+		@media (max-width: 600px) {
+			.ship-card {
+				padding: 22px;
+			}
+			.ship-title {
+				font-size: 1.55rem;
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<header>
+		<div class="top-pill">🐞 Miraculous Love Square Archive 🐾</div>
+		<h1>The 4 Main Ships in Miraculous Ladybug</h1>
+		<p class="subtitle">
+			Two souls, four dynamics, and one unforgettable destiny. Scroll down to explore every side of the iconic Parisian Love Square!
+		</p>
+		<button class="theme-btn" id="themeToggle" onclick="toggleTheme()">
+			🐾 Switch to Cat Noir Midnight Mode
+		</button>
+	</header>
+
+	<main class="container">
+
+		<!-- 1. LADYNOIR -->
+		<article class="ship-card">
+			<div class="card-header">
+				<h2 class="ship-title"><span>01.</span> Ladynoir</h2>
+				<span class="ship-badge">🐞 Ladybug &amp; Cat Noir 🐾</span>
+			</div>
+			<div class="image-wrapper">
+				<img src="/home/anshraj/Desktop/Avani's HTML program:)/chat-noir-kissing-ladybug.jpg" alt="Cat Noir kissing Ladybug">
+			</div>
+			<p class="ship-description">
+				<strong>Ladynoir</strong>—the iconic romantic and heroic dynamic between Ladybug and Cat Noir in <em>Miraculous: Tales of Ladybug &amp; Cat Noir</em>—is rooted in the ancient cosmic balance of Creation and Destruction, embodied by the Kwamis Tikki and Plagg, whose wielders are destined to stand side by side against Hawk Moth’s akumatized villains. Unlike their civilian alter egos, Marinette Dupain-Cheng and Adrien Agreste, who are weighed down by Marinette’s crippling nervousness and Adrien’s strict, sheltered upbringing, their masked personas allow them to be their boldest, truest selves. Beneath the Parisian night sky, Ladybug’s meticulous, Lucky Charm-driven leadership seamlessly intertwines with Cat Noir’s fearless Cataclysmic spontaneity and endless cat puns, creating a partnership forged in life-or-death battles and quiet rooftop patrols. Their bond is shaped by strict Guardian rules forbidding them from ever learning each other’s identities—a rule whose catastrophic consequences are haunted by alternate timelines like <em>Chat Blanc</em> and <em>Ephemeral</em>, where knowing the truth leads to heartbreak and the end of the world. Yet through every memory wipe, akuma attack, and burden of the Miracle Box, Cat Noir’s unwavering devotion and Ladybug’s growing reliance on her "kitty" transform their playful banter into an unbreakable emotional anchor, proving that even without knowing the faces beneath the masks, their hearts always recognize each other.
+			</p>
+		</article>
+
+		<!-- 2. ADRIENETTE -->
+		<article class="ship-card">
+			<div class="card-header">
+				<h2 class="ship-title"><span>02.</span> Adrienette</h2>
+				<span class="ship-badge">☂️ Adrien &amp; Marinette 🌸</span>
+			</div>
+			<div class="image-wrapper">
+				<img src="/home/anshraj/Desktop/Avani's HTML program:)/ba29f00236c5e4e51149a340d2b90e66.jpg" alt="Adrien and Marinette">
+			</div>
+			<p class="ship-description">
+				<strong>Adrienette</strong>—the civilian cornerstone of the Love Square between Marinette Dupain-Cheng and Adrien Agreste in <em>Miraculous: Tales of Ladybug &amp; Cat Noir</em>—is a heartwarming slow-burn romance built on genuine kindness, quiet vulnerability, and enduring friendship. Beginning on a rainy afternoon outside Collège Françoise Dupont in <em>Origins</em>, when Adrien offered Marinette his black umbrella to clear up a painful misunderstanding, Marinette’s initial distrust melted into an all-consuming, breathless crush. Throughout their everyday school life, Marinette’s elaborate schemes, stammered sentences, and heartfelt handmade gifts contrast endearingly with Adrien’s sheltered innocence and oblivious insistence that she is simply "a very good friend." Yet beneath the comedic mishaps and missed opportunities lies a profound emotional support system: Marinette consistently inspires Adrien to find his own voice against his father Gabriel’s rigid control, while Adrien grounds Marinette with gentle reassurance whenever her insecurities or secret Guardian duties threaten to overwhelm her. Tested by heartbreak, rival romances, and the devastating consequences seen in timelines like <em>Oblivio</em> and <em>Chat Blanc</em>, their bond deepens as Adrien slowly awakens to his true feelings and Marinette learns to love him without fear—proving that even without masks, Miraculous jewelry, or superpowers, their ordinary human hearts belong entirely to one another.
+			</p>
+		</article>
+
+		<!-- 3. MARICHAT -->
+		<article class="ship-card">
+			<div class="card-header">
+				<h2 class="ship-title"><span>03.</span> Marichat</h2>
+				<span class="ship-badge">🌙 Marinette &amp; Cat Noir 🥐</span>
+			</div>
+			<div class="image-wrapper">
+				<img src="/home/anshraj/Desktop/Avani's HTML program:)/svuy8xp7n4nh1.jpg" alt="Marinette and Cat Noir">
+			</div>
+			<p class="ship-description">
+				<strong>Marichat</strong>—the beloved, disarmingly authentic dynamic between civilian Marinette Dupain-Cheng and masked hero Cat Noir in <em>Miraculous: Tales of Ladybug &amp; Cat Noir</em>—thrives on the rare emotional honesty that only exists when neither person is trying to impress the object of their affection. Freed from Marinette’s tongue-tied panic around Adrien and Cat Noir’s theatrical flirtation with Ladybug, the two interact without pretense, romantic pressure, or heroic expectations. Whether sharing warm croissants from the Dupain-Cheng bakery or trading quiet confessions beneath the Parisian stars on Marinette’s balcony in episodes like <em>Glaciator</em>, <em>Weredad</em>, and <em>Elation</em>, their connection strips away both their armored personas and deepest social anxieties. To Marinette, Cat Noir becomes a playful, fiercely protective confidant who listens without judgment and reminds her of her own strength; to Cat Noir, Marinette offers a warm, grounded sanctuary where he doesn't have to be Paris’s flawless golden boy or an indestructible superhero—just a lonely teenager nursing a bruised heart. Because they fall in love with each other’s unguarded, imperfect, and most vulnerable selves when the rest of the world isn't watching, Marichat stands as the purest emotional foundation of the entire Love Square.
+			</p>
+		</article>
+
+		<!-- 4. LADRIEN -->
+		<article class="ship-card">
+			<div class="card-header">
+				<h2 class="ship-title"><span>04.</span> Ladrien</h2>
+				<span class="ship-badge">✨ Ladybug &amp; Adrien 💖</span>
+			</div>
+			<div class="image-wrapper">
+				<img src="/home/anshraj/Desktop/Avani's HTML program:)/images.jpeg" alt="Ladybug and Adrien">
+			</div>
+			<p class="ship-description">
+				<strong>Ladrien</strong>—the dazzling, mutual-crush dynamic between Paris’s fearless heroine Ladybug and golden-boy model Adrien Agreste in <em>Miraculous: Tales of Ladybug &amp; Cat Noir</em>—is the only corner of the Love Square where both characters are openly, hopelessly head-over-heels for each other at the exact same time. Ironically, this shared adoration transforms two of Paris’s most poised icons into completely flustered, blushing, stammering messes the moment they stand face-to-face. Whenever an akuma attack puts Adrien in danger—such as during <em>Simon Says</em>, <em>Gorizilla</em>, or <em>Desperada</em>—Ladybug’s usually calm, tactical Lucky Charm composure dissolves into wide-eyed panic, while Adrien’s effortless charm melts into shy, starry-eyed awe in the presence of the girl he admires most. Beneath the adorable comedy of their mutual awkwardness lies a deeply poignant reflection of their truest ideals: Adrien cherishes Ladybug’s courage, freedom, and unwavering moral compass, while Ladybug treasures Adrien’s gentle soul, empathy, and selflessness. Though duty and secret identities constantly pull them apart before either can confess, every fleeting rooftop rescue and lingering glance makes Ladrien feel like a pure, breathless fairytale stolen from the chaos of battle.
+			</p>
+		</article>
+
+	</main>
+
+	<footer>
+		Made with <span>Miraculous</span> magic in Paris ✨
+	</footer>
+
+	<script>
+		function toggleTheme() {
+			const body = document.body;
+			const btn = document.getElementById('themeToggle');
+			body.classList.toggle('cat-noir-mode');
+			
+			if (body.classList.contains('cat-noir-mode')) {
+				btn.innerHTML = '🐞 Switch to Ladybug Day Mode';
+			} else {
+				btn.innerHTML = '🐾 Switch to Cat Noir Midnight Mode';
+			}
+		}
+	</script>
+
+</body>
+</html>
